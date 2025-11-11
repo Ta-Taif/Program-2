@@ -3,41 +3,35 @@
 #include <iostream>
 #include <fstream>
 #include <string>
+#include <cstdlib> 
+#include <ctime> 
 using namespace std;
 
 int main() {
-    ifstream inputFile("Lineup.txt");
-    if (!inputFile) {
-        cout << "could not open file" << endl;
-        return 0;
-    }
-    // end if file dosnt open
-    string name;
-    string firstName, lastName;
-    int count = 0;
+    srand(time(NULL));
 
-    if (inputFile >> name) {
-        firstName = name;
-        lastName = name;
-        count = 1;
-    }
-    //reads names
-    while (inputFile >> name) {
-        count++;
-        if (name < firstName) {
-            firstName = name;
+    int secret = rand() % 100;
+    cout << "guess a number From 1 To 100: ";
+    int tries = 0;
+    int guess;
+    do {
+      
+    cin >> guess;
+    tries++;
+
+        if (guess == secret) {
+            cout << "YES IT RIGHT NUMBER WAS "<<secret;
+            cout << "\n It took " << tries<< " attempts";
+            break;
         }
-        if (name > lastName) {
-            lastName = name;
+        else if (guess < secret) {
+            cout << " too low ";
+           
         }
-    }//compare name and adds 1 for each name
-
-    inputFile.close();
-
-    // output result
-    cout << "number of students: " << count << endl;
-    cout << "front of the line: " << firstName << endl;
-    cout << "end of the line: " << lastName << endl;
-
+        else  {
+            cout << "\n TOO HIGH ";
+          
+        }
+    } while (true);
     return 0;
 }
