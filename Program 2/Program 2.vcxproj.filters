@@ -21,5 +21,6 @@
   </ItemGroup>
   <ItemGroup>
     <Text Include="Lineup.txt" />
+    <Text Include="Pepole.txt" />
   </ItemGroup>
 </Project>

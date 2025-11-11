@@ -1,43 +1,34 @@
-
-
 #include <iostream>
 #include <fstream>
 #include <string>
 using namespace std;
 
 int main() {
-    ifstream inputFile("Lineup.txt");
-    if (!inputFile) {
-        cout << "could not open file" << endl;
-        return 0;
+    string townName;
+    string filename;
+    cout << "what is name of data file: ";
+    cin >> (filename);
+   
+    ifstream inputfile(filename);
+    if (!inputfile) {
+        cout << " file couldnt open "<<filename;
+        return 1;
     }
-    // end if file dosnt open
-    string name;
-    string firstName, lastName;
-    int count = 0;
+    cout << "\nwhat is name of the town: ";
+    cin>>townName;
 
-    if (inputFile >> name) {
-        firstName = name;
-        lastName = name;
-        count = 1;
+    int startingYear = 1900;
+    int interval = 20;
+    int population;
+
+    cout << townName << " Population Growth" << endl;
+    cout << "(each * represents 1,000 people)" << endl;
+    while (inputfile>> population) {
+        for (int i = 0; i < population/1000; i++) {
+            cout << "*\n";
+        }
+        
     }
-    //reads names
-    while (inputFile >> name) {
-        count++;
-        if (name < firstName) {
-            firstName = name;
-        }
-        if (name > lastName) {
-            lastName = name;
-        }
-    }//compare name and adds 1 for each name
-
-    inputFile.close();
-
-    // output result
-    cout << "number of students: " << count << endl;
-    cout << "front of the line: " << firstName << endl;
-    cout << "end of the line: " << lastName << endl;
-
+    inputfile.close();
     return 0;
 }
